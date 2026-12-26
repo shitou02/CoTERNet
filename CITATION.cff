@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the CoTERNet software if you use this implementation."
+title: "CoTERNet: Correspondence-Guided Transport and Evidence-Conditioned Routing for Selective Cross-Modal Feature Updating"
+type: software
+repository-code: https://github.com/shitou02/CoTERNet
+authors:
+  - name: CoTERNet contributors
+license: AGPL-3.0
+references:
+  - type: software
+    title: Ultralytics YOLO
+    version: "8.4.174"
+    authors:
+      - name: Ultralytics
+    repository-code: https://github.com/ultralytics/ultralytics
+    commit: 7f43c3eece58ffa0ed8297ed71c29ec860a50164

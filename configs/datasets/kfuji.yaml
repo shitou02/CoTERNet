@@ -1,0 +1,16 @@
+path: /path/to/KFuji_RGBD
+
+train: train/images
+val: val/images
+test: test/images
+
+depth_train: train/depth
+depth_val: val/depth
+depth_test: test/depth
+depth_image_suffix: _RGBhr
+depth_suffix: _DS
+
+channels: 4
+nc: 1
+names:
+  0: fruit

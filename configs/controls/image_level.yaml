@@ -1,0 +1,67 @@
+# Image-level routing | RGB-D object detection, P2-P5
+nc: 1
+reg_max: 16
+end2end: false
+
+backbone:
+  - [-1, 1, RGBDSplit, []]
+  - [0, 1, Index, [3, 0]]
+  - [-1, 1, Conv, [64, 3, 2]]
+  - [-1, 1, Conv, [128, 3, 2]]
+  - [-1, 2, C2f, [128, true]]
+  - [-1, 1, Conv, [256, 3, 2]]
+  - [-1, 2, C2f, [256, true]]
+  - [-1, 1, Conv, [416, 3, 2]]
+  - [-1, 2, C2f, [416, true]]
+  - [-1, 1, Conv, [576, 3, 2]]
+  - [-1, 2, C2f, [576, true]]
+  - [0, 1, Index, [1, 1]]
+  - [-1, 1, Conv, [32, 3, 2]]
+  - [-1, 1, DWConv, [32, 3, 1]]
+  - [-1, 1, Conv, [64, 3, 2]]
+  - [-1, 1, C2f, [64, false]]
+  - [-1, 1, Conv, [96, 3, 2]]
+  - [-1, 1, C2f, [96, false]]
+  - [-1, 1, Conv, [136, 3, 2]]
+  - [-1, 1, C2f, [136, false]]
+  - [-1, 1, Conv, [176, 3, 2]]
+  - [-1, 1, C2f, [176, false]]
+
+neck:
+  - [4, 1, ContextEnhancedRGBReference, []]
+  - [6, 1, ContextEnhancedRGBReference, []]
+  - [8, 1, ContextEnhancedRGBReference, []]
+  - [10, 1, ContextEnhancedRGBReference, []]
+  - [[22, 15], 1, SelectiveCrossModalInteraction, [8, false, image_level]]
+  - [-1, 1, C2f, [160, false]]
+  - [[23, 17], 1, SelectiveCrossModalInteraction, [8, false, image_level]]
+  - [-1, 1, C2f, [256, false]]
+  - [[24, 19], 1, SelectiveCrossModalInteraction, [8, false, image_level]]
+  - [-1, 1, C2f, [384, false]]
+  - [[25, 21], 1, SelectiveCrossModalInteraction, [8, false, image_level]]
+  - [-1, 1, C2f, [512, false]]
+
+decoder:
+  - [33, 1, Conv, [384, 1, 1]]
+  - [-1, 1, AIFI, [1024, 8]]
+  - [-1, 1, nn.Upsample, [null, 2, nearest]]
+  - [[-1, 31], 1, Concat, [1]]
+  - [-1, 1, C2f, [288, true]]
+  - [-1, 1, nn.Upsample, [null, 2, nearest]]
+  - [[-1, 29], 1, Concat, [1]]
+  - [-1, 1, C2f, [224, true]]
+  - [-1, 1, nn.Upsample, [null, 2, nearest]]
+  - [[-1, 27], 1, Concat, [1]]
+  - [-1, 1, C2f, [160, true]]
+  - [-1, 1, Conv, [224, 3, 2]]
+  - [[-1, 41], 1, Concat, [1]]
+  - [-1, 1, C2f, [224, true]]
+  - [-1, 1, Conv, [288, 3, 2]]
+  - [[-1, 38], 1, Concat, [1]]
+  - [-1, 1, C2f, [288, true]]
+  - [-1, 1, Conv, [384, 3, 2]]
+  - [[-1, 35], 1, Concat, [1]]
+  - [-1, 1, C2f, [384, true]]
+
+head:
+  - [[44, 47, 50, 53], 1, RGBDDetectHead, []]

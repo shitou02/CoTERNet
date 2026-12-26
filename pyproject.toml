@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=70", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coternet"
+version = "0.1.0"
+description = "Correspondence-guided transport and evidence-conditioned routing for RGB-D object detection"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "AGPL-3.0"}
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["ultralytics", "ultralytics.*"]
+
+[tool.setuptools.package-data]
+ultralytics = ["cfg/default.yaml", "py.typed"]
+
+[tool.ruff]
+line-length = 120
